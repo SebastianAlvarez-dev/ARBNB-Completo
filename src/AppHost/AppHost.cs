@@ -17,6 +17,10 @@ _ = builder
     .WaitFor(kafka)
     .WithLifetime(ContainerLifetime.Persistent)
     .AddDatabase("BDSqlServer");
-
+_ = builder
+    .AddProject<Projects.Api>("api")
+    .WithExternalHttpEndpoints()
+    .WithReference(postgres)
+    .WaitFor(postgres);
 
 builder.Build().Run();
