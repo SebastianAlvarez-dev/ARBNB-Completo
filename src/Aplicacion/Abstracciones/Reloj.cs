@@ -1,4 +1,4 @@
-namespace Aplicacion.Abstraciones;
+namespace Aplicacion.Abstracciones;
 
 public interface IReloj
 {

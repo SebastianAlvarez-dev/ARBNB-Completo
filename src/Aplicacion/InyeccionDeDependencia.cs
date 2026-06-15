@@ -9,7 +9,7 @@ public static class InyecionDeDependencia
     public static void AgregarAplicacion(this IServiceCollection servicios)
     {
         servicios.AddScoped<IReservar, Reservar>();
-        servicios.AddScoped<IObtenerPorId, ObtenerPorId>();
+        servicios.AddScoped<IObtenerDepartamentoPorId, ObtenerDepartamentoPorId>();
     }
 
 }

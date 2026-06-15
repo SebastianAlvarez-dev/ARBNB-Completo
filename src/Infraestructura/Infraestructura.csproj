@@ -9,7 +9,8 @@
     <ProjectReference Include="..\Aplicacion\Aplicacion.csproj" />
   </ItemGroup>
     <ItemGroup>
-      <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.2" />
+      <PackageReference Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" Version="13.4.2" />
+      <!-- <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.2" /> -->
     </ItemGroup>
 
 </Project>

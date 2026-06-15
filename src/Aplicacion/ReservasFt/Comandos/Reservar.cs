@@ -4,7 +4,7 @@ using Dominio.Abstracciones;
 using Dominio.Departamentos;
 using Dominio.Reservas;
 using Dominio.Usuarios;
-using Aplicacion.Abstraciones;
+using Aplicacion.Abstracciones;
 
 public interface IReservar
 {
@@ -16,7 +16,11 @@ public interface IReservar
         CancellationToken cancellationToken = default);
 }
 
-public class Reservar(IRepositorioUsuarios repositorioUsuarios, IRepositorioDepartamentos repositorioDepartamentos, IRepositorioReservas repositorioReservas, IUnidadDeTrabajo unidadDeTrabajo, IReloj reloj) : IReservar
+public class Reservar(
+    IRepositorioUsuarios repositorioUsuarios, 
+    IRepositorioDepartamentos repositorioDepartamentos, 
+    IRepositorioReservas repositorioReservas, 
+    IReloj reloj) : IReservar
 {
 
     public async Task<Resultado<Guid>> EjecutarAsync(
@@ -55,7 +59,6 @@ public class Reservar(IRepositorioUsuarios repositorioUsuarios, IRepositorioDepa
             reloj.UtcNow);
             
         repositorioReservas.Agregar(reserva);
-        await unidadDeTrabajo.GuardarCambiosAsync(cancellationToken);
         return reserva.Id;
 
     }

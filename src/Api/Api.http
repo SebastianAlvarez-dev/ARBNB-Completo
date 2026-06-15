@@ -4,3 +4,5 @@ GET {{Api_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+GET {{Api_HostAddress}}/departamentos/095eb4bb-2a56-4213-b95a-9be8f0410b1f
+Accept: application/json

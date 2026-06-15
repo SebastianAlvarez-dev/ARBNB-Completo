@@ -4,12 +4,12 @@ using Dominio.Departamentos;
 
 namespace Aplicacion.DepartamentosFt.Queries;
 
-public interface IObtenerPorId 
+public interface IObtenerDepartamentoPorId 
 {
     Task<Resultado<DepartamentoDto>> EjecutarAsync(Guid id, CancellationToken cancellationToken = default);
 }
 
-public class ObtenerPorId(IRepositorioDepartamentos repositorioDepartamentos) : IObtenerPorId
+public class ObtenerDepartamentoPorId(IRepositorioDepartamentos repositorioDepartamentos) : IObtenerDepartamentoPorId
 {
     public async Task<Resultado<DepartamentoDto>> EjecutarAsync(Guid id, CancellationToken cancellationToken = default)
     {
@@ -38,5 +38,9 @@ public record DepartamentoDto
     public static DepartamentoDto Mapear(Departamento departamento)
     {
         return new DepartamentoDto(departamento.Id, departamento.Nombre.Valor, departamento.Precio.Monto);
+    }
+    public static DepartamentoDto Crear(Guid id, string nombre, decimal precio)
+    {
+        return new DepartamentoDto(id, nombre, precio);
     }
 }
