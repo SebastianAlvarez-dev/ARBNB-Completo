@@ -8,8 +8,8 @@ namespace Api.Controllers;
 [Route("[controller]")]
 public class DepartamentosController(
     IObtenerDepartamentoPorId obtenerDepartamentoPorId,
-    IObtenerDepartamentos obtenerDepartamentos)
-    : ControllerBase
+    IObtenerDepartamentos obtenerDepartamentos
+) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<DepartamentoDto>>> ObtenerTodos()

@@ -9,9 +9,7 @@ namespace Infraestructura.Datos;
 public class ContextoAplicacion : DbContext
 {
     public ContextoAplicacion(DbContextOptions options)
-        : base(options)
-    {
-    }
+        : base(options) { }
 
     public DbSet<Usuario> Usuarios => this.Set<Usuario>();
     public DbSet<Departamento> Departamentos => this.Set<Departamento>();

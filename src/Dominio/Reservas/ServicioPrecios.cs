@@ -24,7 +24,8 @@ public class ServicioPrecios
 
         precioTotal += precioPorPeriodo;
 
-        if (!departamento.TarifaLimpieza.EsCero()) precioTotal += departamento.TarifaLimpieza;
+        if (!departamento.TarifaLimpieza.EsCero())
+            precioTotal += departamento.TarifaLimpieza;
 
         precioTotal += recargoComodidades;
 

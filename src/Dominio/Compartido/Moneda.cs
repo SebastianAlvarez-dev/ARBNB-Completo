@@ -18,6 +18,6 @@ public record Moneda
     public static Moneda DesdeCodigo(string codigo)
     {
         return Todas.FirstOrDefault(c => c.Codigo == codigo)
-               ?? throw new ApplicationException("El código de moneda es inválido");
+            ?? throw new ApplicationException("El código de moneda es inválido");
     }
 }

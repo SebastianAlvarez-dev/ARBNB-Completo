@@ -11,9 +11,7 @@ public record EstadoReserva : Enumerador
     public static readonly EstadoReserva Completada = new(nameof(Completada), 5);
 
     private EstadoReserva(string nombre, int valor)
-        : base(nombre, valor)
-    {
-    }
+        : base(nombre, valor) { }
 
     public static List<EstadoReserva> Lista =>
         [Reservada, Confirmada, Rechazada, Cancelada, Completada];

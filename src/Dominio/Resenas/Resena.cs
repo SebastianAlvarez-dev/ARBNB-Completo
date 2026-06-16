@@ -23,9 +23,7 @@ public sealed class Resena : Entidad
         this.CreadoEnUtc = creadoEnUtc;
     }
 
-    private Resena()
-    {
-    }
+    private Resena() { }
 
     public Guid DepartamentoId { get; private set; }
 
@@ -46,7 +44,8 @@ public sealed class Resena : Entidad
         DateTime creadoEnUtc
     )
     {
-        if (reserva.Estado != EstadoReserva.Completada) return Resultado.Fallo<Resena>(ErroresResena.NoElegible);
+        if (reserva.Estado != EstadoReserva.Completada)
+            return Resultado.Fallo<Resena>(ErroresResena.NoElegible);
 
         var resena = new Resena(
             reserva.DepartamentoId,

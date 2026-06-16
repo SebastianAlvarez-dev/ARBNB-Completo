@@ -22,9 +22,7 @@ public sealed class Departamento : Entidad
         this.Comodidades = comodidades;
     }
 
-    private Departamento()
-    {
-    }
+    private Departamento() { }
 
     public Nombre Nombre { get; private set; }
 

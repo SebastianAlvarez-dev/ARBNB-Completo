@@ -4,7 +4,8 @@ public record Dinero(decimal Monto, Moneda Moneda)
 {
     public static Dinero operator +(Dinero primero, Dinero segundo)
     {
-        if (primero.Moneda != segundo.Moneda) throw new InvalidOperationException("Las monedas deben ser iguales");
+        if (primero.Moneda != segundo.Moneda)
+            throw new InvalidOperationException("Las monedas deben ser iguales");
 
         return new Dinero(primero.Monto + segundo.Monto, primero.Moneda);
     }

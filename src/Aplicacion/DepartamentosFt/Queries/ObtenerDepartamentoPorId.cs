@@ -20,7 +20,8 @@ public class ObtenerDepartamentoPorId(IRepositorioDepartamentos repositorioDepar
     )
     {
         var departamento = await repositorioDepartamentos.ObtenerPorIdAsync(id, cancellationToken);
-        if (departamento is null) return Resultado.Fallo<DepartamentoDto>(ErroresDepartamento.NoEncontrado);
+        if (departamento is null)
+            return Resultado.Fallo<DepartamentoDto>(ErroresDepartamento.NoEncontrado);
         var dto = DepartamentoDto.Mapear(departamento);
         return dto;
     }

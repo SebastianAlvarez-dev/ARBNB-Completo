@@ -8,7 +8,8 @@ public record Direccion(
     string Calle
 )
 {
-    public string Valor => $"{this.Calle}, {this.Ciudad}, {this.Provincia}, {this.CodigoPostal}, {this.Pais}";
+    public string Valor =>
+        $"{this.Calle}, {this.Ciudad}, {this.Provincia}, {this.CodigoPostal}, {this.Pais}";
 
     public static Direccion FromValor(string valor)
     {

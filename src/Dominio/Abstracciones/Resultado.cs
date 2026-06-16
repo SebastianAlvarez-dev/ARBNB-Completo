@@ -6,9 +6,11 @@ public class Resultado
 {
     protected internal Resultado(bool esExitoso, Error error)
     {
-        if (esExitoso && error != Error.Ninguno) throw new InvalidOperationException();
+        if (esExitoso && error != Error.Ninguno)
+            throw new InvalidOperationException();
 
-        if (!esExitoso && error == Error.Ninguno) throw new InvalidOperationException();
+        if (!esExitoso && error == Error.Ninguno)
+            throw new InvalidOperationException();
 
         this.EsExitoso = esExitoso;
         this.Error = error;

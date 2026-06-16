@@ -33,7 +33,7 @@ public class InicialnicializadorExtensions(ContextoAplicacion contexto)
                 Comodidad.AireAcondicionado,
                 Comodidad.Piscina,
                 Comodidad.Estacionamiento,
-                Comodidad.Gimnasio
+                Comodidad.Gimnasio,
             ]
         );
         var departamento2 = new Departamento(
@@ -48,7 +48,7 @@ public class InicialnicializadorExtensions(ContextoAplicacion contexto)
                 Comodidad.WiFi,
                 Comodidad.AireAcondicionado,
                 Comodidad.Piscina,
-                Comodidad.Estacionamiento
+                Comodidad.Estacionamiento,
             ]
         );
         contexto.Departamentos.AddRange(departamento1, departamento2);
