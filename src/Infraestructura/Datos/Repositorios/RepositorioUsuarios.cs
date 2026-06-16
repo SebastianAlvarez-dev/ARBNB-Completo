@@ -1,5 +1,6 @@
-using Microsoft.EntityFrameworkCore;
 using Dominio.Usuarios;
+using Microsoft.EntityFrameworkCore;
+
 namespace Infraestructura.Datos.Repositorios;
 
 public class RepositorioUsuarios(ContextoAplicacion contexto) : IRepositorioUsuarios
@@ -12,6 +13,6 @@ public class RepositorioUsuarios(ContextoAplicacion contexto) : IRepositorioUsua
 
     public async Task<Usuario?> ObtenerPorIdAsync(
         Guid id,
-        CancellationToken cancellationToken = default) =>
-        await contexto.Usuarios.FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
+        CancellationToken cancellationToken = default
+    ) => await contexto.Usuarios.FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
 }

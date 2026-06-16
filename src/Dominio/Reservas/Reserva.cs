@@ -30,6 +30,8 @@ public sealed class Reserva : Entidad
         CreadoEnUtc = creadoEnUtc;
     }
 
+    public Reserva() { }
+
     public Guid DepartamentoId { get; private set; }
 
     public Guid UsuarioId { get; private set; }

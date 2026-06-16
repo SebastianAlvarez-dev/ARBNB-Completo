@@ -1,34 +1,36 @@
 namespace Aplicacion.ReservasFt.Comandos;
 
+using Aplicacion.Abstracciones;
 using Dominio.Abstracciones;
 using Dominio.Departamentos;
 using Dominio.Reservas;
 using Dominio.Usuarios;
-using Aplicacion.Abstracciones;
 
 public interface IReservar
 {
     Task<Resultado<Guid>> EjecutarAsync(
-        Guid idUsuario, 
-        Guid idDepartamento, 
-        DateOnly fechaInicio, 
+        Guid idUsuario,
+        Guid idDepartamento,
+        DateOnly fechaInicio,
         DateOnly fachaFin,
-        CancellationToken cancellationToken = default);
+        CancellationToken cancellationToken = default
+    );
 }
 
 public class Reservar(
-    IRepositorioUsuarios repositorioUsuarios, 
-    IRepositorioDepartamentos repositorioDepartamentos, 
-    IRepositorioReservas repositorioReservas, 
-    IReloj reloj) : IReservar
+    IRepositorioUsuarios repositorioUsuarios,
+    IRepositorioDepartamentos repositorioDepartamentos,
+    IRepositorioReservas repositorioReservas,
+    IReloj reloj
+) : IReservar
 {
-
     public async Task<Resultado<Guid>> EjecutarAsync(
-        Guid idUsuario, 
-        Guid idDepartamento, 
-        DateOnly fechaInicio, 
+        Guid idUsuario,
+        Guid idDepartamento,
+        DateOnly fechaInicio,
         DateOnly fachaFin,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default
+    )
     {
         var usuario = await repositorioUsuarios.ObtenerPorIdAsync(idUsuario, cancellationToken);
 
@@ -46,20 +48,18 @@ public class Reservar(
 
         var rangoFechas = RangoFechas.Crear(fechaInicio, fachaFin);
 
-        var haySolapamiento = await repositorioReservas.HaySolapamientoAsync(departamento, rangoFechas);
+        var haySolapamiento = await repositorioReservas.HaySolapamientoAsync(
+            departamento,
+            rangoFechas
+        );
 
         if (haySolapamiento)
         {
             return Resultado.Fallo<Guid>(ErroresReserva.Solapamiento);
         }
-        var reserva = Reserva.Reservar(
-            departamento, 
-            usuario.Id, 
-            rangoFechas, 
-            reloj.UtcNow);
-            
+        var reserva = Reserva.Reservar(departamento, usuario.Id, rangoFechas, reloj.UtcNow);
+
         repositorioReservas.Agregar(reserva);
         return reserva.Id;
-
     }
 }

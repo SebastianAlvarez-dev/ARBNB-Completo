@@ -22,6 +22,8 @@ public sealed class Departamento : Entidad
         Comodidades = comodidades;
     }
 
+    public Departamento() { }
+
     public Nombre Nombre { get; private set; }
 
     public Descripcion Descripcion { get; private set; }

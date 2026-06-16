@@ -1,6 +1,7 @@
-using Microsoft.EntityFrameworkCore;
-using Dominio.Reservas;
 using Dominio.Departamentos;
+using Dominio.Reservas;
+using Microsoft.EntityFrameworkCore;
+
 namespace Infraestructura.Datos.Repositorios;
 
 public class RepositorioReservas(ContextoAplicacion contexto) : IRepositorioReservas
@@ -12,27 +13,26 @@ public class RepositorioReservas(ContextoAplicacion contexto) : IRepositorioRese
     }
 
     public async Task<bool> HaySolapamientoAsync(
-        Departamento departamento, 
-        RangoFechas duracion, 
-        CancellationToken cancellationToken = default) =>
-    
-         await contexto.Reservas 
-            .AnyAsync(r => 
-            r.DepartamentoId == departamento.Id && 
-            r.Duracion.Inicio < duracion.Fin 
-            && r.Duracion.Fin > duracion.Inicio, cancellationToken);
-            
-
-    
+        Departamento departamento,
+        RangoFechas duracion,
+        CancellationToken cancellationToken = default
+    ) =>
+        await contexto.Reservas.AnyAsync(
+            r =>
+                r.DepartamentoId == departamento.Id
+                && r.Duracion.Inicio < duracion.Fin
+                && r.Duracion.Fin > duracion.Inicio,
+            cancellationToken
+        );
 
     public async Task<Reserva?> ObtenerPorIdAsync(
         Guid id,
-        CancellationToken cancellationToken = default) =>
-        await contexto.Reservas.FirstOrDefaultAsync(r => r.Id == id, cancellationToken);
+        CancellationToken cancellationToken = default
+    ) => await contexto.Reservas.FirstOrDefaultAsync(r => r.Id == id, cancellationToken);
 }
 
-        // var reservas = from r in contexto.Reservas
-        //                 where r.DepartamentoId == departamento.Id &&
-        //                       r.Duracion.Inicio < duracion.Fin &&
-        //                       r.Duracion.Fin > duracion.Inicio
-        //                 select r.Id;
+// var reservas = from r in contexto.Reservas
+//                 where r.DepartamentoId == departamento.Id &&
+//                       r.Duracion.Inicio < duracion.Fin &&
+//                       r.Duracion.Fin > duracion.Inicio
+//                 select r.Id;

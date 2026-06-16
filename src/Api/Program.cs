@@ -1,16 +1,17 @@
 using Aplicacion;
-using Infraestructura.Datos;
 using Infraestructura;
+using Infraestructura.Datos;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.AddServiceDefaults();
 builder.Services.AddControllers();
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AgregarAplicacion();
 builder.Services.AgregarInfraestructura(builder.Configuration);
-
 
 var app = builder.Build();
 
@@ -18,9 +19,9 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    var ServicioContexto = app.Services.GetRequiredService<ContextoAplicacion>();
-    ServicioContexto.Database.EnsureDeleted();
-    ServicioContexto.Database.EnsureCreated();
+    using var scope = app.Services.CreateScope();
+    var inicializador = scope.ServiceProvider.GetRequiredService<InicialnicializadorExtensions>();
+    await inicializador.InicializarBaseDeDatos();
 }
 
 app.UseHttpsRedirection();

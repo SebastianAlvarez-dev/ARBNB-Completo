@@ -23,6 +23,8 @@ public sealed class Resena : Entidad
         CreadoEnUtc = creadoEnUtc;
     }
 
+    public Resena() { }
+
     public Guid DepartamentoId { get; private set; }
 
     public Guid ReservaId { get; private set; }

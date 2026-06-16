@@ -5,13 +5,14 @@ namespace Api.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-public class DepartamentosController : ControllerBase
+public class DepartamentosController(IObtenerDepartamentoPorId obtenerDepartamentoPorId)
+    : ControllerBase
 {
     [HttpGet("{id}")]
     public async Task<ActionResult<DepartamentoDto>> ObtenerPorId(Guid id)
     {
-        var Departamento = DepartamentoDto.Crear(id, "Departamento 1", 1000);
-        return Ok(Departamento);
+        // await inicializador.InicializarBaseDeDatos();
+        var Departamento = await obtenerDepartamentoPorId.EjecutarAsync(id);
+        return Departamento.EsFallo ? NotFound() : Ok(Departamento.Valor);
     }
-
 }

@@ -4,6 +4,7 @@ var postgres = builder
     .WithLifetime(ContainerLifetime.Persistent)
     .WithPgAdmin(pg => pg.WithLifetime(ContainerLifetime.Persistent).WithHostPort(5555))
     .AddDatabase("BDPostgres");
+
 // _ = builder
 //     .AddSqlServer("servidorsqlserver")
 //     .WithLifetime(ContainerLifetime.Persistent)

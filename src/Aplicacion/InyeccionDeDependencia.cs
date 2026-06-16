@@ -1,6 +1,6 @@
+using Aplicacion.DepartamentosFt.Queries;
 using Aplicacion.ReservasFt.Comandos;
 using Microsoft.Extensions.DependencyInjection;
-using Aplicacion.DepartamentosFt.Queries;
 
 namespace Aplicacion;
 
@@ -11,5 +11,4 @@ public static class InyecionDeDependencia
         servicios.AddScoped<IReservar, Reservar>();
         servicios.AddScoped<IObtenerDepartamentoPorId, ObtenerDepartamentoPorId>();
     }
-
 }

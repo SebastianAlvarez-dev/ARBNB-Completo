@@ -12,6 +12,8 @@ public sealed class Usuario : Entidad
         CorreoElectronico = correoElectronico;
     }
 
+    public Usuario() { }
+
     public Nombre Nombre { get; private set; }
 
     public Apellido Apellido { get; private set; }
