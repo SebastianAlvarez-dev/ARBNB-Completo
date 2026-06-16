@@ -1,6 +1,5 @@
 using Aplicacion;
 using Infraestructura;
-using Infraestructura.Datos;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +18,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    // CAMBIOS: Se resuelve el llamado a la inicialización de la base de datos desde aquí, para evitar que se ejecute cada vez que se hace una petición al endpoint.
     using var scope = app.Services.CreateScope();
     var inicializador = scope.ServiceProvider.GetRequiredService<InicialnicializadorExtensions>();
     await inicializador.InicializarBaseDeDatos();

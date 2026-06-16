@@ -1,4 +1,3 @@
-using System.Data.Common;
 using Dominio.Abstracciones;
 using Dominio.Departamentos;
 
@@ -21,10 +20,7 @@ public class ObtenerDepartamentoPorId(IRepositorioDepartamentos repositorioDepar
     )
     {
         var departamento = await repositorioDepartamentos.ObtenerPorIdAsync(id, cancellationToken);
-        if (departamento is null)
-        {
-            return Resultado.Fallo<DepartamentoDto>(ErroresDepartamento.NoEncontrado);
-        }
+        if (departamento is null) return Resultado.Fallo<DepartamentoDto>(ErroresDepartamento.NoEncontrado);
         var dto = DepartamentoDto.Mapear(departamento);
         return dto;
     }
@@ -34,9 +30,9 @@ public record DepartamentoDto
 {
     private DepartamentoDto(Guid id, string nombre, decimal precio)
     {
-        Id = id;
-        Nombre = nombre;
-        Precio = precio;
+        this.Id = id;
+        this.Nombre = nombre;
+        this.Precio = precio;
     }
 
     public string Nombre { get; private init; }

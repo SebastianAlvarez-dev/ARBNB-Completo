@@ -1,9 +1,8 @@
-namespace Infraestructura.Datos.Configuraciones;
-
 using Dominio.Resenas;
-using Dominio.Usuarios;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace Infraestructura.Datos.Configuraciones;
 
 public class ResenaConfiguraciones : IEntityTypeConfiguration<Resena>
 {

@@ -11,12 +11,20 @@ public record EstadoReserva : Enumerador
     public static readonly EstadoReserva Completada = new(nameof(Completada), 5);
 
     private EstadoReserva(string nombre, int valor)
-        : base(nombre, valor) { }
+        : base(nombre, valor)
+    {
+    }
 
     public static List<EstadoReserva> Lista =>
         [Reservada, Confirmada, Rechazada, Cancelada, Completada];
 
-    public static EstadoReserva DesdeValor(int valor) => Lista.Single(s => s.Valor == valor);
+    public static EstadoReserva DesdeValor(int valor)
+    {
+        return Lista.Single(s => s.Valor == valor);
+    }
 
-    public static EstadoReserva DesdeNombre(string nombre) => Lista.Single(s => s.Nombre == nombre);
+    public static EstadoReserva DesdeNombre(string nombre)
+    {
+        return Lista.Single(s => s.Nombre == nombre);
+    }
 }

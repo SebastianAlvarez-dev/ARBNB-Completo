@@ -1,8 +1,8 @@
-namespace Infraestructura.Datos.Configuraciones;
-
 using Dominio.Usuarios;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace Infraestructura.Datos.Configuraciones;
 
 public class UsuarioConfiguraciones : IEntityTypeConfiguration<Usuario>
 {

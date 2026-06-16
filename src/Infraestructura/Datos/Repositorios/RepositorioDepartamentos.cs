@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Dominio.Departamentos;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,7 +9,17 @@ public class RepositorioDepartamentos(ContextoAplicacion contexto) : IRepositori
     public async Task<Departamento?> ObtenerPorIdAsync(
         Guid id,
         CancellationToken cancellationToken = default
-    ) => await contexto.Departamentos.FirstOrDefaultAsync(d => d.Id == id, cancellationToken);
+    )
+    {
+        return await contexto.Departamentos.FirstOrDefaultAsync(d => d.Id == id, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<Departamento>> ObtenerTodosAsync(
+        CancellationToken cancellationToken = default
+    )
+    {
+        return await contexto.Departamentos.ToListAsync(cancellationToken);
+    }
 }
 
 // await _contexto.Departamentos.SingleAsync(d => d.Id == id, cancellationToken);

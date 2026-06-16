@@ -2,12 +2,12 @@
 
 public abstract record Enumerador
 {
-    public int Valor { get; }
-    public string Nombre { get; }
-
     protected Enumerador(string nombre, int valor)
     {
-        Nombre = nombre;
-        Valor = valor;
+        this.Nombre = nombre;
+        this.Valor = valor;
     }
+
+    public int Valor { get; }
+    public string Nombre { get; }
 }

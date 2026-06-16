@@ -10,5 +10,6 @@ public static class InyecionDeDependencia
     {
         servicios.AddScoped<IReservar, Reservar>();
         servicios.AddScoped<IObtenerDepartamentoPorId, ObtenerDepartamentoPorId>();
+        servicios.AddScoped<IObtenerDepartamentos, ObtenerDepartamentos>();
     }
 }

@@ -9,12 +9,14 @@ namespace Infraestructura.Datos;
 public class ContextoAplicacion : DbContext
 {
     public ContextoAplicacion(DbContextOptions options)
-        : base(options) { }
+        : base(options)
+    {
+    }
 
-    public DbSet<Usuario> Usuarios => Set<Usuario>();
-    public DbSet<Departamento> Departamentos => Set<Departamento>();
-    public DbSet<Reserva> Reservas => Set<Reserva>();
-    public DbSet<Resena> Resenas => Set<Resena>();
+    public DbSet<Usuario> Usuarios => this.Set<Usuario>();
+    public DbSet<Departamento> Departamentos => this.Set<Departamento>();
+    public DbSet<Reserva> Reservas => this.Set<Reserva>();
+    public DbSet<Resena> Resenas => this.Set<Resena>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

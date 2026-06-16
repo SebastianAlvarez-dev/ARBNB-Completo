@@ -14,15 +14,17 @@ public sealed class Departamento : Entidad
         List<Comodidad> comodidades
     )
     {
-        Nombre = nombre;
-        Descripcion = descripcion;
-        Direccion = direccion;
-        Precio = precio;
-        TarifaLimpieza = tarifaLimpieza;
-        Comodidades = comodidades;
+        this.Nombre = nombre;
+        this.Descripcion = descripcion;
+        this.Direccion = direccion;
+        this.Precio = precio;
+        this.TarifaLimpieza = tarifaLimpieza;
+        this.Comodidades = comodidades;
     }
 
-    public Departamento() { }
+    private Departamento()
+    {
+    }
 
     public Nombre Nombre { get; private set; }
 

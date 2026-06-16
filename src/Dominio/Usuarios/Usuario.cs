@@ -7,12 +7,12 @@ public sealed class Usuario : Entidad
 {
     private Usuario(Nombre nombre, Apellido apellido, CorreoElectronico correoElectronico)
     {
-        Nombre = nombre;
-        Apellido = apellido;
-        CorreoElectronico = correoElectronico;
+        this.Nombre = nombre;
+        this.Apellido = apellido;
+        this.CorreoElectronico = correoElectronico;
     }
 
-    public Usuario() { }
+    private Usuario() { }
 
     public Nombre Nombre { get; private set; }
 

@@ -14,5 +14,8 @@ public class RepositorioUsuarios(ContextoAplicacion contexto) : IRepositorioUsua
     public async Task<Usuario?> ObtenerPorIdAsync(
         Guid id,
         CancellationToken cancellationToken = default
-    ) => await contexto.Usuarios.FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
+    )
+    {
+        return await contexto.Usuarios.FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
+    }
 }

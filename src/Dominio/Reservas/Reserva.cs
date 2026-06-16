@@ -19,24 +19,24 @@ public sealed class Reserva : Entidad
         DateTime creadoEnUtc
     )
     {
-        DepartamentoId = departamentoId;
-        UsuarioId = usuarioId;
-        Duracion = duracion;
-        PrecioPorPeriodo = precioPorPeriodo;
-        TarifaLimpieza = tarifaLimpieza;
-        RecargoComodidades = recargoComodidades;
-        PrecioTotal = precioTotal;
-        Estado = estado;
-        CreadoEnUtc = creadoEnUtc;
+        this.DepartamentoId = departamentoId;
+        this.UsuarioId = usuarioId;
+        this.Duracion = duracion;
+        this.PrecioPorPeriodo = precioPorPeriodo;
+        this.TarifaLimpieza = tarifaLimpieza;
+        this.RecargoComodidades = recargoComodidades;
+        this.PrecioTotal = precioTotal;
+        this.Estado = estado;
+        this.CreadoEnUtc = creadoEnUtc;
     }
 
-    public Reserva() { }
+    private Reserva() { }
 
     public Guid DepartamentoId { get; private set; }
 
     public Guid UsuarioId { get; private set; }
 
-    public RangoFechas Duracion { get; private set; }
+    public RangoFechas Duracion { get; }
 
     public Dinero PrecioPorPeriodo { get; private set; }
 
@@ -88,67 +88,57 @@ public sealed class Reserva : Entidad
 
     public Resultado Confirmar(DateTime utcNow)
     {
-        if (Estado != EstadoReserva.Reservada)
-        {
+        if (this.Estado != EstadoReserva.Reservada)
             return Resultado.Fallo(ErroresReserva.NoReservado);
-        }
 
-        Estado = EstadoReserva.Confirmada;
-        ConfirmadoEnUtc = utcNow;
+        this.Estado = EstadoReserva.Confirmada;
+        this.ConfirmadoEnUtc = utcNow;
 
-        RegistrarEventoDominio(new ReservaConfirmadaEventoDominio(Id));
+        this.RegistrarEventoDominio(new ReservaConfirmadaEventoDominio(this.Id));
 
         return Resultado.Exito();
     }
 
     public Resultado Rechazar(DateTime utcNow)
     {
-        if (Estado != EstadoReserva.Reservada)
-        {
+        if (this.Estado != EstadoReserva.Reservada)
             return Resultado.Fallo(ErroresReserva.NoReservado);
-        }
 
-        Estado = EstadoReserva.Rechazada;
-        RechazadoEnUtc = utcNow;
+        this.Estado = EstadoReserva.Rechazada;
+        this.RechazadoEnUtc = utcNow;
 
-        RegistrarEventoDominio(new ReservaRechazadaEventoDominio(Id));
+        this.RegistrarEventoDominio(new ReservaRechazadaEventoDominio(this.Id));
 
         return Resultado.Exito();
     }
 
     public Resultado Completar(DateTime utcNow)
     {
-        if (Estado != EstadoReserva.Confirmada)
-        {
+        if (this.Estado != EstadoReserva.Confirmada)
             return Resultado.Fallo(ErroresReserva.NoConfirmado);
-        }
 
-        Estado = EstadoReserva.Completada;
-        CompletadoEnUtc = utcNow;
+        this.Estado = EstadoReserva.Completada;
+        this.CompletadoEnUtc = utcNow;
 
-        RegistrarEventoDominio(new ReservaCompletadaEventoDominio(Id));
+        this.RegistrarEventoDominio(new ReservaCompletadaEventoDominio(this.Id));
 
         return Resultado.Exito();
     }
 
     public Resultado Cancelar(DateTime utcNow)
     {
-        if (Estado != EstadoReserva.Confirmada)
-        {
+        if (this.Estado != EstadoReserva.Confirmada)
             return Resultado.Fallo(ErroresReserva.NoConfirmado);
-        }
 
         var currentDate = DateOnly.FromDateTime(utcNow);
 
-        if (currentDate > Duracion.Inicio)
-        {
+        if (currentDate > this.Duracion.Inicio)
             return Resultado.Fallo(ErroresReserva.YaIniciada);
-        }
 
-        Estado = EstadoReserva.Cancelada;
-        CanceladoEnUtc = utcNow;
+        this.Estado = EstadoReserva.Cancelada;
+        this.CanceladoEnUtc = utcNow;
 
-        RegistrarEventoDominio(new ReservaCanceladaEventoDominio(Id));
+        this.RegistrarEventoDominio(new ReservaCanceladaEventoDominio(this.Id));
 
         return Resultado.Exito();
     }

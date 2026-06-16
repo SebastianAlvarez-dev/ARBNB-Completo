@@ -31,7 +31,8 @@ public class DepartamentoConfiguration : IEntityTypeConfiguration<Departamento>
             p =>
             {
                 p.Property(d => d.Monto).HasColumnName("PrecioMonto").IsRequired();
-                p.Property(d => d.Moneda)
+                p.Property(d =>
+                        d.Moneda) // CAMBIOS: Se agrega la conversión para el tipo Moneda, almacenando su código en la base de datos y recuperándolo al leer los datos.
                     .HasConversion(m => m.Codigo, v => Moneda.DesdeCodigo(v))
                     .HasColumnName("PrecioMoneda")
                     .IsRequired();

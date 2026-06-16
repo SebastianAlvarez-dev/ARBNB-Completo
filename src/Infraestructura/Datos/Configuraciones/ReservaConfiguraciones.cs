@@ -1,9 +1,9 @@
-namespace Infraestructura.Datos.Configuraciones;
-
 using Dominio.Compartido;
 using Dominio.Reservas;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace Infraestructura.Datos.Configuraciones;
 
 public class ReservaConfiguraciones : IEntityTypeConfiguration<Reserva>
 {

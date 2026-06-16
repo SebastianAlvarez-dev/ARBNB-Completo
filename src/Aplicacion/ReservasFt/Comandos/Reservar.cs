@@ -1,10 +1,10 @@
-namespace Aplicacion.ReservasFt.Comandos;
-
 using Aplicacion.Abstracciones;
 using Dominio.Abstracciones;
 using Dominio.Departamentos;
 using Dominio.Reservas;
 using Dominio.Usuarios;
+
+namespace Aplicacion.ReservasFt.Comandos;
 
 public interface IReservar
 {
@@ -34,17 +34,11 @@ public class Reservar(
     {
         var usuario = await repositorioUsuarios.ObtenerPorIdAsync(idUsuario, cancellationToken);
 
-        if (usuario is null)
-        {
-            return Resultado.Fallo<Guid>(ErroresUsuario.NoEncontrado);
-        }
+        if (usuario is null) return Resultado.Fallo<Guid>(ErroresUsuario.NoEncontrado);
 
         var departamento = await repositorioDepartamentos.ObtenerPorIdAsync(idDepartamento);
 
-        if (departamento is null)
-        {
-            return Resultado.Fallo<Guid>(ErroresDepartamento.NoEncontrado);
-        }
+        if (departamento is null) return Resultado.Fallo<Guid>(ErroresDepartamento.NoEncontrado);
 
         var rangoFechas = RangoFechas.Crear(fechaInicio, fachaFin);
 
@@ -53,10 +47,7 @@ public class Reservar(
             rangoFechas
         );
 
-        if (haySolapamiento)
-        {
-            return Resultado.Fallo<Guid>(ErroresReserva.Solapamiento);
-        }
+        if (haySolapamiento) return Resultado.Fallo<Guid>(ErroresReserva.Solapamiento);
         var reserva = Reserva.Reservar(departamento, usuario.Id, rangoFechas, reloj.UtcNow);
 
         repositorioReservas.Agregar(reserva);

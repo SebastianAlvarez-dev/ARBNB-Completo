@@ -6,36 +6,44 @@ public class Resultado
 {
     protected internal Resultado(bool esExitoso, Error error)
     {
-        if (esExitoso && error != Error.Ninguno)
-        {
-            throw new InvalidOperationException();
-        }
+        if (esExitoso && error != Error.Ninguno) throw new InvalidOperationException();
 
-        if (!esExitoso && error == Error.Ninguno)
-        {
-            throw new InvalidOperationException();
-        }
+        if (!esExitoso && error == Error.Ninguno) throw new InvalidOperationException();
 
-        EsExitoso = esExitoso;
-        Error = error;
+        this.EsExitoso = esExitoso;
+        this.Error = error;
     }
 
     public bool EsExitoso { get; }
 
-    public bool EsFallo => !EsExitoso;
+    public bool EsFallo => !this.EsExitoso;
 
     public Error Error { get; }
 
-    public static Resultado Exito() => new(true, Error.Ninguno);
+    public static Resultado Exito()
+    {
+        return new Resultado(true, Error.Ninguno);
+    }
 
-    public static Resultado Fallo(Error error) => new(false, error);
+    public static Resultado Fallo(Error error)
+    {
+        return new Resultado(false, error);
+    }
 
-    public static Resultado<TValor> Exito<TValor>(TValor valor) => new(valor, true, Error.Ninguno);
+    public static Resultado<TValor> Exito<TValor>(TValor valor)
+    {
+        return new Resultado<TValor>(valor, true, Error.Ninguno);
+    }
 
-    public static Resultado<TValor> Fallo<TValor>(Error error) => new(default, false, error);
+    public static Resultado<TValor> Fallo<TValor>(Error error)
+    {
+        return new Resultado<TValor>(default, false, error);
+    }
 
-    public static Resultado<TValor> Crear<TValor>(TValor? valor) =>
-        valor is not null ? Exito(valor) : Fallo<TValor>(Error.ValorNulo);
+    public static Resultado<TValor> Crear<TValor>(TValor? valor)
+    {
+        return valor is not null ? Exito(valor) : Fallo<TValor>(Error.ValorNulo);
+    }
 }
 
 public class Resultado<TValor> : Resultado
@@ -45,16 +53,19 @@ public class Resultado<TValor> : Resultado
     protected internal Resultado(TValor? valor, bool esExitoso, Error error)
         : base(esExitoso, error)
     {
-        _valor = valor;
+        this._valor = valor;
     }
 
     [NotNull]
     public TValor Valor =>
-        EsExitoso
-            ? _valor!
+        this.EsExitoso
+            ? this._valor!
             : throw new InvalidOperationException(
                 "No se puede acceder al valor de un resultado fallido."
             );
 
-    public static implicit operator Resultado<TValor>(TValor? valor) => Crear(valor);
+    public static implicit operator Resultado<TValor>(TValor? valor)
+    {
+        return Crear(valor);
+    }
 }

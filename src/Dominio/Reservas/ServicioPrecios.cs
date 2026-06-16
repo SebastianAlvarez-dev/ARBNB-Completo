@@ -14,22 +14,17 @@ public class ServicioPrecios
             moneda
         );
 
-        decimal porcentajeDeRecargo = departamento.Comodidades.Sum(a => a.Porcentaje);
+        var porcentajeDeRecargo = departamento.Comodidades.Sum(a => a.Porcentaje);
 
         var recargoComodidades = Dinero.Cero(moneda);
         if (porcentajeDeRecargo > 0)
-        {
             recargoComodidades = new Dinero(precioPorPeriodo.Monto * porcentajeDeRecargo, moneda);
-        }
 
         var precioTotal = Dinero.Cero(moneda);
 
         precioTotal += precioPorPeriodo;
 
-        if (!departamento.TarifaLimpieza.EsCero())
-        {
-            precioTotal += departamento.TarifaLimpieza;
-        }
+        if (!departamento.TarifaLimpieza.EsCero()) precioTotal += departamento.TarifaLimpieza;
 
         precioTotal += recargoComodidades;
 

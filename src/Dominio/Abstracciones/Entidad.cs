@@ -8,16 +8,16 @@ public abstract class Entidad
 
     public IReadOnlyList<IEventoDominio> ObtenerEventosDominio()
     {
-        return eventosDominio.ToList();
+        return this.eventosDominio.ToList();
     }
 
     public void LimpiarEventosDominio()
     {
-        eventosDominio.Clear();
+        this.eventosDominio.Clear();
     }
 
     protected void RegistrarEventoDominio(IEventoDominio eventoDominio)
     {
-        eventosDominio.Add(eventoDominio);
+        this.eventosDominio.Add(eventoDominio);
     }
 }
