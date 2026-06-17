@@ -23,7 +23,7 @@ public class DepartamentosController(
     {
         // CAMBIOS: Ya no se hace el llamado desde aquí. Se resuelve el llamado desde Program.cs.
         // await inicializador.InicializarBaseDeDatos();
-        var Departamento = await obtenerDepartamentoPorId.EjecutarAsync(id);
-        return Departamento.EsFallo ? this.NotFound() : this.Ok(Departamento.Valor);
+        var resultado = await obtenerDepartamentoPorId.EjecutarAsync(id);
+        return resultado.EsFallo ? this.NotFound() : this.Ok(resultado.Valor);
     }
 }
